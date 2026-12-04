@@ -6,37 +6,50 @@ public class Main {
     static char[][] board = new char[3][3];
     static Scanner input = new Scanner(System.in);
     static Random random = new Random();
+    static int playerScore = 0;
+    static int botScore = 0;
 
     public static void main(String[] args) {
         System.out.println("==== Tic Tac Toe Board ====");
         System.out.println("X is you, O is the Bot. Play Now!");
-        initBoard();
-        displayBoard();
+
+        int rounds = 0;
+        while (rounds == 0) {
+            try {
+                System.out.print("Choose mode: 1. One round  2. Best of 3 : ");
+                int choice = input.nextInt();
+                if (choice == 1) {
+                    rounds = 1;
+                } else if (choice == 2) {
+                    rounds = 3;
+                } else {
+                    System.out.println("Please choose 1 or 2.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Please enter a number!");
+                input.next();
+            }
+        }
+
         try {
-            while (true) {
-                playerMove();
-                displayBoard();
-                if (checkWinner('X')) {
-                    System.out.println("You win!");
-                    break;
-                }
-                if (isBoardFull()) {
-                    System.out.println("It's a draw! Try again");
-                    break;
-                }
-                botMove();
-                displayBoard();
-                if (checkWinner('O')) {
-                    System.out.println("Bot wins! Better luck next time.");
-                    break;
-                }
-                if (isBoardFull()) {
-                    System.out.println("It's a draw! Try again");
-                    break;
+            for (int r = 1; r <= rounds; r++) {
+                System.out.println("===== Round " + r + " =====");
+                playRound();
+                System.out.println("Score -> You: " + playerScore + " | Bot: " + botScore);
+            }
+
+            if (rounds == 3) {
+                if (playerScore > botScore) {
+                    System.out.println("You are the champion! ");
+                } else if (botScore > playerScore) {
+                    System.out.println("Bot is the champion! Better luck next time.");
+                } else {
+                    System.out.println("It's a tie overall!");
                 }
             }
         } finally {
             System.out.println("Thanks for playing!");
+            input.close();
         }
     }
 
@@ -138,5 +151,33 @@ public class Main {
             }
         }
         return true;
+    }
+    public static void playRound() {
+        initBoard();
+        displayBoard();
+        while (true) {
+            playerMove();
+            displayBoard();
+            if (checkWinner('X')) {
+                System.out.println("You win this round!");
+                playerScore++;
+                break;
+            }
+            if (isBoardFull()) {
+                System.out.println("It's a draw!");
+                break;
+            }
+            botMove();
+            displayBoard();
+            if (checkWinner('O')) {
+                System.out.println("Bot wins this round!");
+                botScore++;
+                break;
+            }
+            if (isBoardFull()) {
+                System.out.println("It's a draw!");
+                break;
+            }
+        }
     }
 }
