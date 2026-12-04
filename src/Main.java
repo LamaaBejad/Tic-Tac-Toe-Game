@@ -1,3 +1,4 @@
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
@@ -37,10 +38,36 @@ public class Main {
     }
 
     public static void playerMove() {
-        System.out.print("Your turn! Pick a spot (1-9): ");
-        int spot = input.nextInt();
+        while (true) {
+            try {
+
+                System.out.print("Your turn! Pick a spot (1-9): ");
+                int spot = input.nextInt();
+                checkSpot(spot);
+                int row = (spot - 1) / 3;
+                int col = (spot - 1) % 3;
+                board[row][col] = 'X';
+                break;
+            } catch (InputMismatchException e) {
+                System.out.println("Please enter a number!");
+                input.next();
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            } catch (Exception e) {
+                System.out.println("Something went wrong, try again.");
+            }
+
+        }
+    }
+
+    public static void checkSpot(int spot) throws IllegalArgumentException {
+        if (spot < 1 || spot > 9) {
+            throw new IllegalArgumentException("Invalid spot! Please pick a number from 1 to 9.");
+        }
         int row = (spot - 1) / 3;
         int col = (spot - 1) % 3;
-        board[row][col] = 'X';
+        if (board[row][col] != ' ') {
+            throw new IllegalArgumentException("That spot is taken! Pick another one.");
+        }
     }
 }
