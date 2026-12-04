@@ -1,9 +1,11 @@
 import java.util.InputMismatchException;
 import java.util.Scanner;
+import java.util.Random;
 
 public class Main {
     static char[][] board = new char[3][3];
     static Scanner input = new Scanner(System.in);
+    static Random random = new Random();
 
     public static void main(String[] args) {
         System.out.println("==== Tic Tac Toe Board ====");
@@ -12,12 +14,14 @@ public class Main {
         displayBoard();
         playerMove();
         displayBoard();
+        botMove();
+        displayBoard();
     }
 
     public static void initBoard() {
         for (int i = 0; i < board.length; i++) {
             for (int j = 0; j < board[i].length; j++) {
-                board[i][j] = ' ';
+                board[i][j] = (char) ('1' + i * 3 +j);
             }
         }
     }
@@ -66,8 +70,21 @@ public class Main {
         }
         int row = (spot - 1) / 3;
         int col = (spot - 1) % 3;
-        if (board[row][col] != ' ') {
+        if (board[row][col] == 'X' || board[row][col] == '0') {
             throw new IllegalArgumentException("That spot is taken! Pick another one.");
+        }
+    }
+
+    public static void botMove() {
+        while (true) {
+            int spot = random.nextInt(9) + 1;
+            int row = (spot - 1) / 3;
+            int col = (spot - 1) % 3;
+            if (board[row][col] != 'X' && board[row][col] != 'O') {
+                board[row][col] = 'O';
+                System.out.println("Bot picked spot " + spot);
+                break;
+            }
         }
     }
 }
