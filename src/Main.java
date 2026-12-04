@@ -12,16 +12,38 @@ public class Main {
         System.out.println("X is you, O is the Bot. Play Now!");
         initBoard();
         displayBoard();
-        playerMove();
-        displayBoard();
-        botMove();
-        displayBoard();
+        try {
+            while (true) {
+                playerMove();
+                displayBoard();
+                if (checkWinner('X')) {
+                    System.out.println("You win!");
+                    break;
+                }
+                if (isBoardFull()) {
+                    System.out.println("It's a draw! Try again");
+                    break;
+                }
+                botMove();
+                displayBoard();
+                if (checkWinner('O')) {
+                    System.out.println("Bot wins! Better luck next time.");
+                    break;
+                }
+                if (isBoardFull()) {
+                    System.out.println("It's a draw! Try again");
+                    break;
+                }
+            }
+        } finally {
+            System.out.println("Thanks for playing!");
+        }
     }
 
     public static void initBoard() {
         for (int i = 0; i < board.length; i++) {
             for (int j = 0; j < board[i].length; j++) {
-                board[i][j] = (char) ('1' + i * 3 +j);
+                board[i][j] = (char) ('1' + i * 3 + j);
             }
         }
     }
@@ -86,5 +108,35 @@ public class Main {
                 break;
             }
         }
+    }
+
+    public static boolean checkWinner(char p) {
+        for (int i = 0; i < 3; i++) {
+            // للصف
+            if (board[i][0] == p && board[i][1] == p && board[i][2] == p) {
+                return true;
+            } // للعمود
+            if (board[0][i] == p && board[1][i] == p && board[2][i] == p) {
+                return true;
+            }
+        } // للقطرين
+        if (board[0][0] == p && board[1][1] == p && board[2][2] == p) {
+            return true;
+        }
+        if (board[0][2] == p && board[1][1] == p && board[2][0] == p) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean isBoardFull() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (board[i][j] != 'X' && board[i][j] != 'O') {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }
